@@ -1,0 +1,78 @@
+# Atualização diária: importa os feeds das lojas, gera o site e publica no Cloudflare Pages.
+#
+# ESTADO: só corre à mão (Actions → "Atualização diária" → Run workflow). O agendamento diário
+# está comentado: ative-o quando já houver feeds reais e os secrets abaixo.
+#
+# Secrets necessários (Settings → Secrets and variables → Actions):
+#   FEEDS_CONFIG_JSON      conteúdo do feeds.config.json (nunca no repositório)
+#   AWIN_FEED_WORTEN, ...  uma chave por loja, com os nomes usados em "download" no feeds.config.json
+#   CLOUDFLARE_API_TOKEN   token com permissão "Cloudflare Pages: Edit"
+#   CLOUDFLARE_ACCOUNT_ID  ID da conta Cloudflare
+#   OWNER_NAME, OWNER_NIF, OWNER_ADDRESS, OWNER_EMAIL   dados do responsável
+# Variável (não secret): SITE_URL (ex.: https://www.hunterprices.pt)
+#
+# Atenção: com a integração Git do Cloudflare ativa, cada push também faz um build de demonstração.
+# Antes de publicar com dados reais, desligue os builds Git (Settings → Builds) para este workflow ser o único a publicar.
+name: Atualização diária
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "30 5 * * *"   # todos os dias às 05:30 UTC
+
+concurrency: daily-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # O histórico de preços (data/history.json) não vai para o repositório: fica em cache entre execuções.
+      - name: Restaurar histórico de preços
+        uses: actions/cache@v4
+        with:
+          path: data/history.json
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+
+      - name: Importar feeds
+        env:
+          FEEDS_CONFIG_JSON: ${{ secrets.FEEDS_CONFIG_JSON }}
+          AWIN_FEED_WORTEN: ${{ secrets.AWIN_FEED_WORTEN }}
+          AWIN_FEED_DARTY: ${{ secrets.AWIN_FEED_DARTY }}
+          AWIN_FEED_PCCOMPONENTES: ${{ secrets.AWIN_FEED_PCCOMPONENTES }}
+          AWIN_FEED_GLOBALDATA: ${{ secrets.AWIN_FEED_GLOBALDATA }}
+        run: |
+          test -n "$FEEDS_CONFIG_JSON" || { echo "Falta o secret FEEDS_CONFIG_JSON"; exit 1; }
+          printf '%s' "$FEEDS_CONFIG_JSON" > feeds.config.json
+          node ingest.js --download
+
+      - name: Gerar o site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          INDEX: "1"
+          OWNER_NAME: ${{ secrets.OWNER_NAME }}
+          OWNER_NIF: ${{ secrets.OWNER_NIF }}
+          OWNER_ADDRESS: ${{ secrets.OWNER_ADDRESS }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: node build.js
+
+      - name: Publicar no Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=hunter-prices --branch=main
+
+      - name: Guardar relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: data/reports/
+          if-no-files-found: ignore
