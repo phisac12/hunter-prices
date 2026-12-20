@@ -23,7 +23,8 @@ Comparador de preços para **Portugal** (começa pelos telemóveis, vai ter toda
 - `data/specs.json` já tem 7 fichas reais (fontes em `source`), **sem EAN**: associar os EAN a partir de `data/reports/unmatched.csv` quando chegarem os feeds. Galaxy A56 espera o `gb6` do Exynos 1580.
 - Awin: conta de publisher criada (hunter-agency, 3194970) e candidaturas enviadas à Worten PT, Darty PT, PcComponentes PT e Globaldata PT (a aguardar resposta). PCDIGA, MediaMarkt PT, Fnac PT, Rádio Popular e Chip7 não têm programa na Awin.
 - Dados do responsável: por variáveis `OWNER_*` (repositório público; nunca no repo). Workflow `.github/workflows/daily-update.yml` criado, só manual até haver feeds e secrets.
-- Firebase Analytics integrado (`analytics.js`), desligado até haver `FIREBASE_CONFIG`; com consentimento prévio. Falta criar o projeto/app web no Firebase.
+- Firebase Analytics integrado (`analytics.js`) e **ativo** no site (projeto `hunter-prices-f7608`, conta isaac.csoouza; variável `FIREBASE_CONFIG` no Cloudflare); consentimento prévio. Não pôr `wrangler.toml` no repo (o Cloudflare passa a ignorar as variáveis do painel).
+- Marca: lupa com seta a descer, degradê #5b5cf0→#8b5cf6. Fontes em `brand/` (ícone, logótipo horizontal, imagem de partilha em SVG e PNG); o build gera favicon, apple-touch-icon e og-image a partir daí.
 - Falta: candidaturas às lojas/Awin e feeds reais (ajustar colunas ao formato verdadeiro); dados do responsável; revisão jurídica das páginas legais; backend dos alertas (email/Telegram) ou pôr `priceAlerts: false`; imagens reais; deploy no Cloudflare; agendamento diário do importador (GitHub Actions).
 
 ## Como trabalhar aqui

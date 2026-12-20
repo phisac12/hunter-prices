@@ -126,7 +126,7 @@ ${dealTag(p)}</div></a>
 
 const STRIP = !FEAT.priceAlerts ? "" : `<div class="strip" id="strip"><span>🔔 Alertas de preço grátis: abre um telemóvel e escolhe <b>“Avisar-me quando baixar”</b>.</span><button id="stripX" aria-label="Fechar aviso">×</button></div>`;
 const HEADER = `<header class="nav"><div class="wrap nav-in">
-<a class="logo" href="/"><span class="logo-mark">${ICON.mark}</span><span>${LOGO_A} <b>${LOGO_B}</b></span></a>
+<a class="logo" href="/"><span class="logo-mark"><svg class="mk" viewBox="19 17 92 92" aria-hidden="true"><circle cx="70" cy="58" r="34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><line x1="45" y1="83" x2="26" y2="102" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M51 46 L65 60 L72 53 L83 64" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="89,70 72,68 87,53" fill="#fff"/></svg></span><span>${LOGO_A} <b>${LOGO_B}</b></span></a>
 <nav class="nav-links" aria-label="Principal"><a href="/#telemoveis">Telemóveis</a><a href="/comparar/">Comparar</a></nav>
 <div class="nav-actions">${DEMO ? '<span class="pill-demo">Dados de demonstração</span>' : ""}
 <a class="icon-btn" id="favBtn" href="/?favoritos" aria-label="Ver favoritos">${ICON.heart}<span id="favCount">0</span></a>
@@ -160,9 +160,11 @@ function layout({ title, desc, path: p, body, ld = [], bodyClass = "" }) {
 <meta name="robots" content="${robots}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${BRAND}"><meta property="og:locale" content="pt_PT">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${BRAND}: comparador de preços de telemóveis em Portugal">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SITE}/og-image.png">
 <meta name="theme-color" content="#5b5cf0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t)t=JSON.parse(t);if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <link rel="stylesheet" href="/style.css">
 ${ld.map(o => `<script type="application/ld+json">${json(o)}</script>`).join("\n")}
@@ -433,7 +435,9 @@ legalPages();
 
 // imagens SVG por modelo (para dados estruturados; com dados reais virão do feed)
 PHONES.forEach(p => { PM.resetIds(); write(`img/${p.slug}.svg`, PM.phoneSvg(p, true)); });
-write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5cf0"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><rect x="11" y="6" width="10" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M14.5 22.5h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`);
+fs.copyFileSync(path.join(ROOT, "brand/logo-icon.svg"), path.join(OUT, "favicon.svg"));
+fs.copyFileSync(path.join(ROOT, "brand/apple-touch-icon.png"), path.join(OUT, "apple-touch-icon.png"));
+fs.copyFileSync(path.join(ROOT, "brand/og-image.png"), path.join(OUT, "og-image.png"));
 write("404.html", layout({ title: `Página não encontrada | ${BRAND}`, desc: "Esta página não existe.", path: "/404.html",
   body: `<main class="wrap page"><h1>Página não encontrada</h1><p class="lead">Não encontrámos o que procuras. Volta ao <a href="/">início</a> ou vê as <a href="/comparar/">comparações</a>.</p></main>` }));
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.prio}</priority></url>`).join("\n")}\n</urlset>\n`);
