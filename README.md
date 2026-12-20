@@ -54,6 +54,16 @@ git remote add origin https://github.com/phisac12/hunter-prices.git
 git push -u origin main
 ```
 
+## Deploy no Cloudflare Pages
+
+Pronto no repositório: `wrangler.toml`, `.node-version` e o `dist/_headers` (gerado pelo build: segurança, cache e, em demo, `X-Robots-Tag: noindex`).
+
+**Opção A, ligar o GitHub (recomendada):** Cloudflare → Workers & Pages → Create → Pages → Connect to Git → `phisac12/hunter-prices`. Build command: `node build.js`. Output directory: `dist`. Cada push em `main` publica sozinho.
+
+**Opção B, pela linha de comandos:** `npx wrangler login` (abre o browser) e depois `npm run deploy:preview` ou `npm run deploy`. O projeto `hunter-prices` é criado na primeira vez.
+
+Enquanto os dados forem de demonstração o site sai `noindex` em `*.pages.dev`; é o esperado. Para produção, defina `SITE_URL` e `INDEX=1` nas variáveis do projeto no Cloudflare **só depois** de cumprir a lista "Antes de publicar".
+
 ## O que é gerado (dist/)
 
 `/` · `/telemoveis/<modelo>/` · `/comparar/<a>-vs-<b>/` · `/comparar/` · `/marcas/<marca>/` · `/sobre/` · `/aviso-afiliacao/` · `/privacidade/` · `/cookies/` · `/termos/` · `/contacto/` · `sitemap.xml` · `robots.txt` · `404.html`.

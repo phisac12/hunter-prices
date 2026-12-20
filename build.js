@@ -421,4 +421,19 @@ write("robots.txt", INDEXABLE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sit
 fs.copyFileSync(path.join(ROOT, "style.css"), path.join(OUT, "style.css"));
 fs.copyFileSync(path.join(ROOT, "site.js"), path.join(OUT, "site.js"));
 
+// Cloudflare Pages: cabeçalhos de segurança e cache (ficheiro _headers). Em modo demo também noindex por cabeçalho.
+write("_headers", `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()${INDEXABLE ? "" : "\n  X-Robots-Tag: noindex, nofollow"}
+
+/style.css
+  Cache-Control: public, max-age=3600
+/site.js
+  Cache-Control: public, max-age=3600
+/img/*
+  Cache-Control: public, max-age=86400
+`);
+
 console.log(`OK: ${urls.length} páginas em ${path.relative(ROOT, OUT)}/ | dados: ${DEMO ? "DEMO" : "reais"} | ${INDEXABLE ? "INDEXÁVEL" : "noindex"} | ${SITE}`);

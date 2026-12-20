@@ -5,6 +5,8 @@
   "scripts": {
     "build": "node build.js",
     "build:prod": "node build.js",
-    "serve": "node build.js && python -m http.server 8080 --directory dist"
+    "serve": "node build.js && python -m http.server 8080 --directory dist",
+    "deploy:preview": "node build.js && npx wrangler pages deploy dist --project-name=hunter-prices --branch=preview",
+    "deploy": "node build.js && npx wrangler pages deploy dist --project-name=hunter-prices --branch=main"
   }
 }
