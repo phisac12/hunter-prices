@@ -1,0 +1,36 @@
+{
+  "_help": "Copia para feeds.config.json e ajusta. As colunas mudam de loja para loja: abre o primeiro feed real e confirma os nomes.",
+  "specsFile": "data/specs.example.json",
+  "outFile": "data/data.sample.json",
+  "historyFile": "data/history.sample.json",
+  "reportsDir": "data/reports-sample",
+  "maxHistoryPoints": 24,
+  "historyDays": 400,
+  "affiliateIds": { "default": "" },
+  "merchants": [
+    {
+      "id": "worten", "name": "Worten", "url": "https://www.worten.pt",
+      "file": "feeds/sample/worten.csv", "delimiter": ",",
+      "download": "https://exemplo.test/feed/${AWIN_FEED_WORTEN}",
+      "shipping": 0, "freeFrom": 0,
+      "categoryMatch": "smartphone|telem[óo]ve",
+      "columns": { "ean": "ean", "title": "product_name", "price": "search_price", "link": "aw_deep_link", "image": "aw_image_url", "stock": "in_stock", "category": "merchant_category", "shipping": "delivery_cost" }
+    },
+    {
+      "id": "fnac", "name": "Fnac", "url": "https://www.fnac.pt",
+      "file": "feeds/sample/fnac.csv.gz", "delimiter": ";",
+      "shipping": 3.99, "freeFrom": 50,
+      "stockTrue": ["em stock"],
+      "columns": { "ean": "EAN", "title": "Titulo", "price": "Preco", "link": "URL", "image": "Imagem", "stock": "Stock", "category": "Categoria" },
+      "categoryMatch": "telem[óo]ve|smartphone"
+    },
+    {
+      "id": "pcdiga", "name": "PCDIGA", "url": "https://www.pcdiga.com",
+      "file": "feeds/sample/pcdiga.csv", "delimiter": ",",
+      "shipping": 4.99, "freeFrom": 99,
+      "stockTrue": ["in stock"],
+      "columns": { "ean": "gtin", "title": "name", "price": "price", "link": "url", "image": "image_link", "stock": "availability", "category": "product_type", "shipping": "shipping_cost" },
+      "categoryMatch": "smartphone|telem[óo]ve"
+    }
+  ]
+}

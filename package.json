@@ -1,0 +1,10 @@
+{
+  "name": "precomovel",
+  "private": true,
+  "description": "Comparador de preços de telemóveis (Portugal) — site estático gerado por build.js",
+  "scripts": {
+    "build": "node build.js",
+    "build:prod": "node build.js",
+    "serve": "node build.js && python -m http.server 8080 --directory dist"
+  }
+}

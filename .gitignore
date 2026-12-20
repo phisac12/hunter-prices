@@ -1,0 +1,13 @@
+dist/
+dist-test/
+node_modules/
+.env
+# feeds reais têm links de afiliado e mudam todos os dias; os de exemplo ficam
+feeds/*
+!feeds/sample/
+# gerados pelo ingest.js (em produção correm no CI)
+data/data.json
+data/history.json
+data/reports/
+data/*.sample.json
+data/reports-sample/

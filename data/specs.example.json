@@ -1,0 +1,122 @@
+[
+ {
+  "ean": "0194253000001",
+  "brand": "Apple",
+  "model": "iPhone 16",
+  "storage": "128 GB",
+  "screen": "6,1\" OLED",
+  "battery": "3561 mAh",
+  "camera": "48 MP",
+  "ram": 8,
+  "hz": 60,
+  "perf": 92
+ },
+ {
+  "ean": "0194253000002",
+  "brand": "Samsung",
+  "model": "Galaxy S25",
+  "storage": "256 GB",
+  "screen": "6,2\" AMOLED",
+  "battery": "4000 mAh",
+  "camera": "50 MP",
+  "ram": 12,
+  "hz": 120,
+  "perf": 90
+ },
+ {
+  "ean": "0194253000003",
+  "brand": "Samsung",
+  "model": "Galaxy A36 5G",
+  "storage": "128 GB",
+  "screen": "6,7\" AMOLED",
+  "battery": "5000 mAh",
+  "camera": "50 MP",
+  "ram": 6,
+  "hz": 120,
+  "perf": 45
+ },
+ {
+  "ean": "0194253000004",
+  "brand": "Google",
+  "model": "Pixel 9a",
+  "storage": "128 GB",
+  "screen": "6,3\" pOLED",
+  "battery": "5100 mAh",
+  "camera": "48 MP",
+  "ram": 8,
+  "hz": 120,
+  "perf": 70
+ },
+ {
+  "ean": "0194253000005",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 14 Pro",
+  "storage": "256 GB",
+  "screen": "6,67\" AMOLED",
+  "battery": "5110 mAh",
+  "camera": "200 MP",
+  "ram": 8,
+  "hz": 120,
+  "perf": 50
+ },
+ {
+  "ean": "0194253000006",
+  "brand": "Xiaomi",
+  "model": "15T",
+  "storage": "256 GB",
+  "screen": "6,83\" AMOLED",
+  "battery": "5500 mAh",
+  "camera": "50 MP",
+  "ram": 12,
+  "hz": 144,
+  "perf": 80
+ },
+ {
+  "ean": "0194253000007",
+  "brand": "Motorola",
+  "model": "Edge 50 Neo",
+  "storage": "256 GB",
+  "screen": "6,4\" pOLED",
+  "battery": "4310 mAh",
+  "camera": "50 MP",
+  "ram": 8,
+  "hz": 120,
+  "perf": 45
+ },
+ {
+  "ean": "0194253000008",
+  "brand": "OnePlus",
+  "model": "13R",
+  "storage": "256 GB",
+  "screen": "6,78\" AMOLED",
+  "battery": "6000 mAh",
+  "camera": "50 MP",
+  "ram": 12,
+  "hz": 120,
+  "perf": 85
+ },
+ {
+  "ean": "0194253000009",
+  "brand": "Nothing",
+  "model": "Phone (3a)",
+  "storage": "128 GB",
+  "screen": "6,77\" AMOLED",
+  "battery": "5000 mAh",
+  "camera": "50 MP",
+  "ram": 8,
+  "hz": 120,
+  "perf": 55
+ },
+ {
+  "ean": "0194253000010",
+  "brand": "Apple",
+  "model": "iPhone 15",
+  "storage": "128 GB",
+  "screen": "6,1\" OLED",
+  "battery": "3349 mAh",
+  "camera": "48 MP",
+  "ram": 6,
+  "hz": 60,
+  "perf": 82
+ }
+]

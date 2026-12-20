@@ -1,0 +1,18 @@
+{
+  "brandName": "Hunter Prices",
+  "brandParts": [
+    "Hunter",
+    "Prices"
+  ],
+  "repo": "https://github.com/phisac12/hunter-prices",
+  "owner": {
+    "name": "[PREENCHER: nome ou denominação social]",
+    "nif": "[PREENCHER: NIF]",
+    "address": "[PREENCHER: morada]",
+    "email": "[PREENCHER: email de contacto]"
+  },
+  "features": {
+    "priceAlerts": true,
+    "_nota": "priceAlerts=true só funciona como demonstração (guarda no browser). Para publicar: ligar um backend de email/Telegram ou pôr false."
+  }
+}
