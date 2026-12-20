@@ -58,9 +58,9 @@ git push -u origin main
 
 ## Deploy no Cloudflare Pages
 
-Pronto no repositório: `wrangler.toml`, `.node-version` e o `dist/_headers` (gerado pelo build: segurança, cache e, em demo, `X-Robots-Tag: noindex`).
+Pronto no repositório: `.node-version` e o `dist/_headers` (gerado pelo build: segurança, cache e, em demo, `X-Robots-Tag: noindex`).
 
-**Opção A, ligar o GitHub (recomendada):** Cloudflare → Workers & Pages → Create → Pages → Connect to Git → `phisac12/hunter-prices`. Build command: `node build.js`. Output directory: `dist`. Cada push em `main` publica sozinho.
+**Opção A, ligar o GitHub (recomendada):** (Não ponhas `wrangler.toml` no repositório: com ele o Cloudflare ignora as variáveis do painel, como `OWNER_*` e `FIREBASE_CONFIG`.) Cloudflare → Workers & Pages → Create → Pages → Connect to Git → `phisac12/hunter-prices`. Build command: `node build.js`. Output directory: `dist`. Cada push em `main` publica sozinho.
 
 **Opção B, pela linha de comandos:** `npx wrangler login` (abre o browser) e depois `npm run deploy:preview` ou `npm run deploy`. O projeto `hunter-prices` é criado na primeira vez.
 
