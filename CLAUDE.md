@@ -20,6 +20,7 @@ Comparador de preços para **Portugal** (começa pelos telemóveis, vai ter toda
 
 ## Estado / o que falta
 - Feitos: UI, páginas estáticas, comparações, páginas legais (modelo), importador de feeds testado só com feeds **sintéticos**.
+- `data/specs.json` já tem 7 fichas reais (fontes em `source`), **sem EAN**: associar os EAN a partir de `data/reports/unmatched.csv` quando chegarem os feeds. Galaxy A56 espera o `gb6` do Exynos 1580.
 - Falta: candidaturas às lojas/Awin e feeds reais (ajustar colunas ao formato verdadeiro); dados do responsável; revisão jurídica das páginas legais; backend dos alertas (email/Telegram) ou pôr `priceAlerts: false`; imagens reais; deploy no Cloudflare; agendamento diário do importador (GitHub Actions).
 
 ## Como trabalhar aqui

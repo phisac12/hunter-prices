@@ -1,0 +1,112 @@
+[
+ {
+  "brand": "Apple",
+  "model": "iPhone 16",
+  "storage": "128 GB",
+  "screen": "6,1\" OLED",
+  "battery": "3561 mAh",
+  "camera": "48 MP",
+  "ram": 8,
+  "hz": 60,
+  "gb6": 7929,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/apple_iphone_16-13317.php",
+   "https://www.gsmarena.com/apple_iphone_16-review-2749p4.php"
+  ]
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy S25",
+  "storage": "128 GB",
+  "screen": "6,2\" AMOLED",
+  "battery": "4000 mAh",
+  "camera": "50 MP",
+  "ram": 12,
+  "hz": 120,
+  "gb6": 10050,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/samsung_galaxy_s25-13610.php",
+   "https://www.gsmarena.com/xiaomi_15-review-2803p4.php"
+  ]
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy A56 5G",
+  "storage": "128 GB",
+  "screen": "6,7\" AMOLED",
+  "battery": "5000 mAh",
+  "camera": "50 MP",
+  "ram": 8,
+  "hz": 120,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/samsung_galaxy_a56-13603.php",
+   "https://www.samsung.com/pt/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566bzkaeub/"
+  ],
+  "_pendente": "falta o Geekbench 6 multi-core (gb6) do Exynos 1580"
+ },
+ {
+  "brand": "Samsung",
+  "model": "Galaxy A56 5G",
+  "storage": "256 GB",
+  "screen": "6,7\" AMOLED",
+  "battery": "5000 mAh",
+  "camera": "50 MP",
+  "ram": 8,
+  "hz": 120,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/samsung_galaxy_a56-13603.php"
+  ],
+  "_pendente": "falta o Geekbench 6 multi-core (gb6) do Exynos 1580"
+ },
+ {
+  "brand": "Google",
+  "model": "Pixel 9a",
+  "storage": "128 GB",
+  "screen": "6,3\" pOLED",
+  "battery": "5100 mAh",
+  "camera": "48 MP",
+  "ram": 8,
+  "hz": 120,
+  "gb6": 4527,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/google_pixel_9a-13478.php"
+  ]
+ },
+ {
+  "brand": "Xiaomi",
+  "model": "Redmi Note 14 Pro 5G",
+  "storage": "256 GB",
+  "screen": "6,67\" AMOLED",
+  "battery": "5110 mAh",
+  "camera": "200 MP",
+  "ram": 8,
+  "hz": 120,
+  "gb6": 2913,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/xiaomi_redmi_note_14_pro_5g_(global)-13613.php",
+   "https://www.gsmarena.com/xiaomi_redmi_note_14_pro_5g-review-2784p4.php"
+  ]
+ },
+ {
+  "brand": "Motorola",
+  "model": "Moto G56 5G",
+  "storage": "256 GB",
+  "screen": "6,72\" LCD",
+  "battery": "5200 mAh",
+  "camera": "50 MP",
+  "ram": 8,
+  "hz": 120,
+  "gb6": 2400,
+  "eans": [],
+  "source": [
+   "https://www.gsmarena.com/motorola_moto_g56_5g-13841.php",
+   "https://www.notebookcheck.net/Affordable-mid-range-with-solid-selling-points-Motorola-Moto-G56-smartphone-review.1064628.0.html"
+  ]
+ }
+]

@@ -25,6 +25,8 @@ python -m http.server 8080 --directory dist     # ver em http://127.0.0.1:8080
 1. Candidatar-se às lojas (rede Awin e/ou direto) e obter os feeds.
 2. `copy feeds.config.example.json feeds.config.json` e ajustar colunas, lojas e chaves.
 3. Criar `data/specs.json` (modelo em `data/specs.example.json`).
+   - Formato de cada modelo: `eans` é uma **lista** (um EAN por cor/variante; o primeiro é o principal). `ean` sozinho continua a funcionar. Modelos sem EAN ficam fora do site e aparecem em `data/reports/no-ean.csv`.
+   - `perf` (0-100) é calculado a partir do **Geekbench 6 multi-core** (`gb6`): `perf = gb6 / 120` (limite 100; ajustável com `perfScale` no config). Sem `gb6` a ficha fica incompleta. `source` guarda a origem de cada ficha.
 4. `node ingest.js --download` (precisa das chaves como variáveis de ambiente, ex. `AWIN_FEED_WORTEN`).
 5. Ver `data/reports/`: `unmatched.csv` (EAN de telemóveis sem ficha → acrescentar ao catálogo), `missing-specs.csv`, `no-offers.csv`.
 6. `node build.js` (usa `data/data.json` automaticamente).

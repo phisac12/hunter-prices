@@ -70,13 +70,26 @@ async function main() {
   if (has("download")) await download();
 
   // 1) catálogo curado
-  const REQUIRED = ["ean", "brand", "model", "storage", "screen", "battery", "camera", "ram", "hz", "perf"];
+  // Cada modelo (marca + modelo + armazenamento) pode ter VÁRIOS EAN (um por cor/variante regional):
+  //   "eans": ["...", "..."]   (o primeiro é o EAN principal; "ean" sozinho continua a funcionar).
+  // Modelos sem nenhum EAN ficam no catálogo mas só entram no site quando tiverem EAN (ver data/reports/no-ean.csv).
+  const REQUIRED = ["brand", "model", "storage", "screen", "battery", "camera", "ram", "hz", "perf"];
   const specs = JSON.parse(fs.readFileSync(P(cfg.specsFile), "utf8"));
-  const specBy = new Map(), missingSpecs = [];
+  const specBy = new Map(), keysBySpec = new Map(), missingSpecs = [], noEan = [];
+  // "perf" (0-100) deriva do Geekbench 6 multi-core (campo "gb6"): perf = min(100, round(gb6 / perfScale)). Sem gb6 nem perf, a ficha fica incompleta.
+  const perfScale = cfg.perfScale || 120;
   for (const s of specs) {
+    if (s.perf == null && s.gb6 > 0) s.perf = Math.min(100, Math.round(s.gb6 / perfScale));
     const miss = REQUIRED.filter(k => s[k] == null || s[k] === "");
-    if (miss.length) { missingSpecs.push([s.ean, s.brand, s.model, "faltam: " + miss.join(" | ")]); continue; }
-    specBy.set(eanKey(s.ean), s);
+    if (miss.length) { missingSpecs.push([s.ean || (s.eans || [])[0] || "", s.brand, s.model, "faltam: " + miss.join(" | ")]); continue; }
+    const eans = [...new Set([...(s.eans || []), s.ean].map(x => String(x || "").trim()).filter(x => eanKey(x)))];
+    if (!eans.length) { noEan.push([s.brand, s.model, s.storage, "sem EAN: associar a partir de data/reports/unmatched.csv"]); continue; }
+    const spec = { ...s, ean: eans[0] }; delete spec.eans; delete spec.source; delete spec.gb6;
+    keysBySpec.set(spec, eans.map(eanKey));
+    for (const k of eans.map(eanKey)) {
+      if (specBy.has(k)) { missingSpecs.push([k, s.brand, s.model, `EAN repetido (já usado por ${specBy.get(k).brand} ${specBy.get(k).model} ${specBy.get(k).storage})`]); continue; }
+      specBy.set(k, spec);
+    }
   }
 
   // 2) ler feeds
@@ -115,9 +128,15 @@ async function main() {
   const maxPts = cfg.maxHistoryPoints || 24, keepDays = cfg.historyDays || 400;
   const cutoff = new Date(Date.parse(TODAY) - keepDays * 864e5).toISOString().slice(0, 10);
   const phones = [], noStock = [];
-  for (const [key, spec] of specBy) {
-    const offers = offersBy.get(key);
-    if (!offers || !offers.some(o => o.inStock)) { noStock.push([spec.ean, spec.brand, spec.model, offers ? "sem stock" : "sem ofertas"]); continue; }
+  for (const [spec, keys] of keysBySpec) {
+    // junta as ofertas de todas as variantes (cores) do modelo; por loja fica a mais barata em stock
+    const offers = [];
+    for (const k of keys) for (const o of offersBy.get(k) || []) {
+      const prev = offers.find(x => x.store === o.store);
+      if (!prev) offers.push({ ...o });
+      else if ((o.inStock && !prev.inStock) || (o.inStock === prev.inStock && o.price < prev.price)) Object.assign(prev, o);
+    }
+    if (!offers.length || !offers.some(o => o.inStock)) { noStock.push([spec.ean, spec.brand, spec.model, offers.length ? "sem stock" : "sem ofertas"]); continue; }
     const image = offers.map(o => o._image).find(Boolean);
     offers.forEach(o => delete o._image);
     const h = history[spec.ean] || (history[spec.ean] = {});
@@ -144,6 +163,7 @@ async function main() {
   fs.mkdirSync(P(rep), { recursive: true });
   fs.writeFileSync(P(`${rep}/unmatched.csv`), csvOut([["loja", "ean", "titulo", "preco", "link"], ...[...unmatched.values()].slice(0, 5000)]));
   fs.writeFileSync(P(`${rep}/missing-specs.csv`), csvOut([["ean", "marca", "modelo", "problema"], ...missingSpecs]));
+  fs.writeFileSync(P(`${rep}/no-ean.csv`), csvOut([["marca", "modelo", "armazenamento", "problema"], ...noEan]));
   fs.writeFileSync(P(`${rep}/no-offers.csv`), csvOut([["ean", "marca", "modelo", "motivo"], ...noStock]));
 
   log(`Produtos no site: ${phones.length} | lojas: ${Object.keys(stores).join(", ") || "-"}`);
