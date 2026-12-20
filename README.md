@@ -66,6 +66,10 @@ Pronto no repositório: `wrangler.toml`, `.node-version` e o `dist/_headers` (ge
 
 Enquanto os dados forem de demonstração o site sai `noindex` em `*.pages.dev`; é o esperado. Para produção, defina `SITE_URL` e `INDEX=1` nas variáveis do projeto no Cloudflare **só depois** de cumprir a lista "Antes de publicar".
 
+## Dados do responsável (sem os pôr no repositório)
+
+O repositório é público. Os dados do responsável (páginas legais) podem vir de **variáveis de ambiente**, que têm prioridade sobre `site.config.json`: `OWNER_NAME`, `OWNER_NIF`, `OWNER_ADDRESS`, `OWNER_EMAIL`. No Cloudflare Pages: projeto → Settings → Variables and Secrets. Localmente: `OWNER_NAME="..." OWNER_NIF="..." OWNER_ADDRESS="..." OWNER_EMAIL="..." node build.js`.
+
 ## O que é gerado (dist/)
 
 `/` · `/telemoveis/<modelo>/` · `/comparar/<a>-vs-<b>/` · `/comparar/` · `/marcas/<marca>/` · `/sobre/` · `/aviso-afiliacao/` · `/privacidade/` · `/cookies/` · `/termos/` · `/contacto/` · `sitemap.xml` · `robots.txt` · `404.html`.

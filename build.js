@@ -9,6 +9,11 @@ const SITE = (process.env.SITE_URL || "https://www.exemplo.pt").replace(/\/$/, "
 const INDEXABLE = process.env.INDEX === "1";
 // Nome e dados do responsável: site.config.json
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
+// Dados do responsável: variáveis de ambiente têm prioridade sobre o site.config.json (assim não ficam num repositório público).
+//   OWNER_NAME, OWNER_NIF, OWNER_ADDRESS, OWNER_EMAIL
+for (const [k, env] of [["name", "OWNER_NAME"], ["nif", "OWNER_NIF"], ["address", "OWNER_ADDRESS"], ["email", "OWNER_EMAIL"]]) {
+  if (process.env[env] && process.env[env].trim()) CFG.owner[k] = process.env[env].trim();
+}
 const [LOGO_A, LOGO_B] = CFG.brandParts;
 const BRAND = CFG.brandName;
 const FEAT = CFG.features || {};
