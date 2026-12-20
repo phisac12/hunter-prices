@@ -14,6 +14,15 @@ const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf
 for (const [k, env] of [["name", "OWNER_NAME"], ["nif", "OWNER_NIF"], ["address", "OWNER_ADDRESS"], ["email", "OWNER_EMAIL"]]) {
   if (process.env[env] && process.env[env].trim()) CFG.owner[k] = process.env[env].trim();
 }
+// Firebase Analytics: só ativo se FIREBASE_CONFIG (JSON da app web do Firebase) estiver definido. Estes valores são públicos por desenho,
+// mas ficam fora do repositório para o site de demonstração não enviar estatísticas.
+let FB = null;
+if (process.env.FIREBASE_CONFIG && process.env.FIREBASE_CONFIG.trim()) {
+  try { FB = JSON.parse(process.env.FIREBASE_CONFIG); } catch (e) { throw new Error("FIREBASE_CONFIG não é JSON válido."); }
+  const miss = ["apiKey", "projectId", "appId", "measurementId"].filter(k => !FB[k]);
+  if (miss.length) throw new Error("FIREBASE_CONFIG incompleto, faltam: " + miss.join(", "));
+}
+const ANALYTICS = !!FB;
 const [LOGO_A, LOGO_B] = CFG.brandParts;
 const BRAND = CFG.brandName;
 const FEAT = CFG.features || {};
@@ -128,7 +137,7 @@ const LEGAL_LINKS = [["Sobre nós", "/sobre/"], ["Aviso de afiliação", "/aviso
 const FOOTER = `<footer><div class="wrap foot">
 <div><div class="foot-h">Marcas</div>${BRANDS.map(b => `<a href="/marcas/${slugify(b)}/">Telemóveis ${esc(b)}</a>`).join("")}</div>
 <div><div class="foot-h">Comparações populares</div>${popularPairs.map(([a, b]) => `<a href="${pairUrl(a, b)}">${esc(a.model)} vs ${esc(b.model)}</a>`).join("")}<a href="/comparar/">Ver todas as comparações</a></div>
-<div><div class="foot-h">Informação</div>${LEGAL_LINKS.map(([n, u]) => `<a href="${u}">${n}</a>`).join("")}</div>
+<div><div class="foot-h">Informação</div>${LEGAL_LINKS.map(([n, u]) => `<a href="${u}">${n}</a>`).join("")}${ANALYTICS ? `<a href="#" id="consentBtn" onclick="return false">Gerir cookies</a>` : ""}</div>
 <div class="foot-note"><div class="foot-h">${BRAND}</div>Alguns links são de afiliado: se comprares através deles podemos receber uma comissão, sem custo adicional para ti. A ordenação é sempre feita pelo preço total, nunca pela comissão.${DEMO ? " Os dados desta página são de demonstração." : ""}</div>
 </div></footer>`;
 
@@ -160,6 +169,7 @@ ${body}
 ${FOOTER}
 <div id="toast" role="status"></div>
 <script src="/site.js" defer></script>
+${ANALYTICS ? `<script>window.__FB=${JSON.stringify(FB)}</script>\n<script src="/analytics.js" defer></script>` : ""}
 </body>
 </html>`;
 }
@@ -393,7 +403,7 @@ function homePage() {
 }
 
 // ---------- páginas legais ----------
-const LEGAL = require("./legal.js")({ BRAND, CFG, SITE, TODAY });
+const LEGAL = require("./legal.js")({ BRAND, CFG, SITE, TODAY, ANALYTICS });
 function legalPages() {
   for (const pg of LEGAL) {
     const url = `/${pg.slug}/`;
@@ -425,6 +435,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write("robots.txt", INDEXABLE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` : `# MODO DEMO: dados fictícios, não indexar.\nUser-agent: *\nDisallow: /\n`);
 fs.copyFileSync(path.join(ROOT, "style.css"), path.join(OUT, "style.css"));
 fs.copyFileSync(path.join(ROOT, "site.js"), path.join(OUT, "site.js"));
+if (ANALYTICS) fs.copyFileSync(path.join(ROOT, "analytics.js"), path.join(OUT, "analytics.js"));
 
 // Cloudflare Pages: cabeçalhos de segurança e cache (ficheiro _headers). Em modo demo também noindex por cabeçalho.
 write("_headers", `/*

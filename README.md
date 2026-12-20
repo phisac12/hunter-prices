@@ -70,6 +70,15 @@ Enquanto os dados forem de demonstração o site sai `noindex` em `*.pages.dev`;
 
 O repositório é público. Os dados do responsável (páginas legais) podem vir de **variáveis de ambiente**, que têm prioridade sobre `site.config.json`: `OWNER_NAME`, `OWNER_NIF`, `OWNER_ADDRESS`, `OWNER_EMAIL`. No Cloudflare Pages: projeto → Settings → Variables and Secrets. Localmente: `OWNER_NAME="..." OWNER_NIF="..." OWNER_ADDRESS="..." OWNER_EMAIL="..." node build.js`.
 
+## Firebase Analytics (estatísticas com consentimento)
+
+Fica **desligado** até definires `FIREBASE_CONFIG` no build (JSON da app web do Firebase: `apiKey`, `projectId`, `appId`, `measurementId`; são valores públicos por desenho, mas ficam fora do repositório). Com ele ligado:
+- aparece um banner (Recusar / Aceitar) e o rodapé ganha “Gerir cookies”; **nenhum código do Firebase carrega antes de aceitares**;
+- eventos: `page_view`, `click_store` (links de afiliado, só o domínio de destino), `compare_toggle`, `search` (só o comprimento do termo);
+- as páginas `/cookies/` e `/privacidade/` passam a mencionar o Google Analytics (continuam a ser modelos a rever por um profissional).
+
+Local: `FIREBASE_CONFIG='{"apiKey":"...","projectId":"...","appId":"...","measurementId":"G-..."}' node build.js`. No Cloudflare: variável `FIREBASE_CONFIG` do projeto. SDK carregado do CDN do Google, versão 11.0.2 fixa.
+
 ## O que é gerado (dist/)
 
 `/` · `/telemoveis/<modelo>/` · `/comparar/<a>-vs-<b>/` · `/comparar/` · `/marcas/<marca>/` · `/sobre/` · `/aviso-afiliacao/` · `/privacidade/` · `/cookies/` · `/termos/` · `/contacto/` · `sitemap.xml` · `robots.txt` · `404.html`.

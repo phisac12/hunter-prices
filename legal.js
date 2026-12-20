@@ -1,6 +1,6 @@
 // Páginas legais e institucionais (MODELOS). Os dados do responsável vêm de site.config.json.
 // Isto não é aconselhamento jurídico: rever com um profissional antes de publicar.
-module.exports = ({ BRAND, CFG, SITE, TODAY }) => {
+module.exports = ({ BRAND, CFG, SITE, TODAY, ANALYTICS }) => {
   const o = CFG.owner;
   const who = `${o.name} (NIF ${o.nif}), com sede em ${o.address}`;
   const mail = o.email;
@@ -49,10 +49,12 @@ module.exports = ({ BRAND, CFG, SITE, TODAY }) => {
 <ul><li><b>Não existe conta nem registo.</b> Não pedimos nome, email nem palavra-passe para usares o site.</li>
 <li><b>Dados técnicos de acesso</b> (por exemplo, endereço IP e tipo de browser), tratados pelo fornecedor de alojamento e rede de distribuição, para o site funcionar e se manter seguro.</li>
 <li><b>Preferências no teu dispositivo</b>: tema, favoritos, alertas e comparações ficam guardados no teu browser e não são enviados para os nossos servidores. Ver <a href="/cookies/">cookies e armazenamento</a>.</li>
+${ANALYTICS ? `<li><b>Estatísticas de utilização (só com o teu consentimento)</b>: se aceitares, usamos o Google Analytics através do Firebase para medir páginas vistas, pesquisas e cliques nos links das lojas, sem te identificar pelo nome. O Google pode tratar identificadores online e dados do dispositivo, e transferi-los para fora da UE ao abrigo das garantias legais aplicáveis. Podes recusar ou retirar o consentimento a qualquer momento em “Gerir cookies”, no rodapé.</li>` : ""}
 <li><b>Mensagens que nos enviares</b> por email: usamos o teu endereço e o conteúdo apenas para te responder.</li></ul>
 <p>Se vierem a existir <b>alertas de preço por email</b>, pediremos o teu endereço e o produto, com o teu consentimento, e poderás cancelar a qualquer momento. Atualizaremos esta política antes de ativar essa função.</p>
 <h2>3. Finalidades e fundamentos legais</h2>
 <ul><li>Funcionamento e segurança do site: interesse legítimo.</li>
+${ANALYTICS ? `<li>Estatísticas de utilização: consentimento (podes retirá-lo a qualquer momento).</li>` : ""}
 <li>Responder a pedidos que nos enviares: execução de diligências a pedido do titular / interesse legítimo.</li>
 <li>Estatísticas e publicidade, se forem ativadas: apenas com o teu consentimento.</li></ul>
 <h2>4. Com quem partilhamos</h2>
@@ -68,18 +70,21 @@ module.exports = ({ BRAND, CFG, SITE, TODAY }) => {
       slug: "cookies", title: "Cookies e armazenamento local",
       desc: `Que cookies e armazenamento local o ${BRAND} usa, e como os podes controlar.`,
       html: `${upd}
-<p>Neste momento o ${BRAND} <b>não usa cookies de publicidade nem de estatísticas</b>. Usamos apenas o armazenamento local do teu browser para guardar escolhas que fazes, para o site se lembrar delas:</p>
+<p>${ANALYTICS ? `O ${BRAND} usa <b>estatísticas (Google Analytics via Firebase) apenas se aceitares</b> no aviso que aparece na primeira visita. Não usamos cookies de publicidade. Além disso, usamos` : `Neste momento o ${BRAND} <b>não usa cookies de publicidade nem de estatísticas</b>. Usamos apenas`} o armazenamento local do teu browser para guardar escolhas que fazes, para o site se lembrar delas:</p>
 <table><thead><tr><th>Nome</th><th>Para que serve</th><th>Duração</th></tr></thead><tbody>
 <tr><td><code>theme</code></td><td>Tema claro ou escuro</td><td>Até o apagares</td></tr>
 <tr><td><code>fav</code></td><td>Os teus telemóveis favoritos</td><td>Até o apagares</td></tr>
 <tr><td><code>alerts</code></td><td>Os alertas de preço que escolheste</td><td>Até o apagares</td></tr>
 <tr><td><code>cmp</code></td><td>Telemóveis selecionados para comparar</td><td>Até fechares o separador</td></tr>
+${ANALYTICS ? `<tr><td><code>consent-analytics</code></td><td>A tua escolha sobre as estatísticas</td><td>Até a apagares</td></tr>
+<tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Estatísticas do Google Analytics (só se aceitares)</td><td>Até 2 anos</td></tr>` : ""}
 </tbody></table>
 <p>Estes dados ficam só no teu dispositivo, são pedidos por ti ao usares estas funções e não são usados para te seguir.</p>
 <h2>Cookies de terceiros</h2>
 <p>Se clicares num link de uma loja, a loja ou a rede de afiliados pode definir cookies no teu dispositivo para registar a compra. Esses cookies são geridos por eles; consulta as respetivas políticas.</p>
-<h2>Se vierem a existir estatísticas ou anúncios</h2>
-<p>Só os ativaremos depois de te pedir consentimento, e poderás recusá-los ou alterar a escolha a qualquer momento.</p>
+${ANALYTICS ? `<h2>Estatísticas</h2>
+<p>Só carregamos o Google Analytics depois de aceitares. Podes alterar a escolha em qualquer altura em “Gerir cookies”, no rodapé de cada página.</p>` : `<h2>Se vierem a existir estatísticas ou anúncios</h2>
+<p>Só os ativaremos depois de te pedir consentimento, e poderás recusá-los ou alterar a escolha a qualquer momento.</p>`}
 <h2>Como apagar</h2>
 <p>Podes apagar o armazenamento local e os cookies nas definições do teu browser.</p>`,
     },

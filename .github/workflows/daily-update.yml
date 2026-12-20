@@ -9,6 +9,7 @@
 #   CLOUDFLARE_API_TOKEN   token com permissão "Cloudflare Pages: Edit"
 #   CLOUDFLARE_ACCOUNT_ID  ID da conta Cloudflare
 #   OWNER_NAME, OWNER_NIF, OWNER_ADDRESS, OWNER_EMAIL   dados do responsável
+#   FIREBASE_CONFIG        (opcional) JSON da app web do Firebase para as estatísticas
 # Variável (não secret): SITE_URL (ex.: https://www.hunterprices.pt)
 #
 # Atenção: com a integração Git do Cloudflare ativa, cada push também faz um build de demonstração.
@@ -60,6 +61,7 @@ jobs:
           OWNER_NIF: ${{ secrets.OWNER_NIF }}
           OWNER_ADDRESS: ${{ secrets.OWNER_ADDRESS }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
         run: node build.js
 
       - name: Publicar no Cloudflare Pages
