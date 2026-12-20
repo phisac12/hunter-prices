@@ -18,7 +18,12 @@ for (const [k, env] of [["name", "OWNER_NAME"], ["nif", "OWNER_NIF"], ["address"
 // mas ficam fora do repositório para o site de demonstração não enviar estatísticas.
 let FB = null;
 if (process.env.FIREBASE_CONFIG && process.env.FIREBASE_CONFIG.trim()) {
-  try { FB = JSON.parse(process.env.FIREBASE_CONFIG); } catch (e) { throw new Error("FIREBASE_CONFIG não é JSON válido."); }
+  // Aceita JSON ou o trecho "const firebaseConfig = { apiKey: "...", ... };" copiado do console do Firebase.
+  const raw = process.env.FIREBASE_CONFIG;
+  try { FB = JSON.parse(raw); } catch (e) {
+    FB = {}; for (const m of raw.matchAll(/["']?(\w+)["']?\s*:\s*["']([^"']*)["']/g)) FB[m[1]] = m[2];
+    if (!Object.keys(FB).length) throw new Error("FIREBASE_CONFIG não é JSON nem o trecho firebaseConfig do Firebase.");
+  }
   const miss = ["apiKey", "projectId", "appId", "measurementId"].filter(k => !FB[k]);
   if (miss.length) throw new Error("FIREBASE_CONFIG incompleto, faltam: " + miss.join(", "));
 }
