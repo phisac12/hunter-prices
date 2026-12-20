@@ -3,7 +3,7 @@
 Comparador de preços para **Portugal** (começa pelos telemóveis, vai ter todas as categorias — por isso o nome não leva "telemóvel"). Repositório: https://github.com/phisac12/hunter-prices. Idioma do site e da conversa: português de Portugal.
 
 ## Como funciona
-- Site **estático** gerado por `node build.js` (sem dependências; Node 18+). Saída em `dist/`.
+- Site **estático** gerado por `node build.js` (sem dependências; Node 18+ (Cloudflare usa o `.node-version`: 22)). Saída em `dist/`.
 - `data.js` = dados de **demonstração**. `data/data.json` (gerado por `ingest.js` a partir de feeds de afiliados) = dados reais; se existir, o build usa-o.
 - `data/specs.json` = catálogo **curado** (EAN + ficha técnica). Os feeds só trazem preço, stock, link e imagem, associados pelo EAN.
 - `site.config.json` = nome, dados do responsável (páginas legais) e funcionalidades. `legal.js` = textos legais (modelos).
